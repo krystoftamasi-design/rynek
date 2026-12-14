@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="none">
+  <defs>
+    <filter id="brush" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".19 .24" numOctaves="3" seed="12" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <path d="M20 8 C100 5 225 9 378 7 Q392 7 393 22 C390 87 394 175 392 239 Q391 253 378 252 C264 254 140 250 22 253 Q8 254 8 239 C11 178 7 77 8 22 Q8 8 20 8Z"
+        fill="none" stroke="#21150f" stroke-width="3.8" stroke-linecap="round" filter="url(#brush)"/>
+</svg>

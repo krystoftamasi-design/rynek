@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 354 694" preserveAspectRatio="none">
+  <defs>
+    <filter id="ink" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="fractalNoise" baseFrequency=".19 .37" numOctaves="3" seed="8" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <path fill="#fff" d="M37 6C109 5 157 5 198 5L332 5Q346 5 348 15L348 650C348 674 335 689 313 689L25 688C12 688 6 681 6 663L6 39C6 21 17 7 37 6Z"/>
+  <g fill="#120d0b" filter="url(#ink)">
+    <path d="M339 6C322 10 312 9 284 9C220 8 162 10 108 8L39 7C19 7 8 20 8 39L7 194C7 294 10 399 8 495L7 661C7 680 12 686 27 687L148 688C106 689 65 689 27 689C12 690 5 682 5 663L4 495C4 390 5 288 5 194L6 39C5 21 17 6 37 5C101 4 137 5 189 4L314 4C327 4 332 5 339 6Z"/>
+    <path d="M348 13C342 17 342 29 344 47C346 69 346 101 347 142C349 120 349 83 350 44C351 27 352 16 348 13ZM348 230C349 317 346 408 346 486L347 649C347 672 334 685 314 686L226 687L167 688C209 690 254 689 312 691C337 692 352 676 351 651L350 488C350 397 348 327 349 270Z"/>
+  </g>
+</svg>

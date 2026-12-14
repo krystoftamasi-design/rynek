@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "build": "node tools/build.mjs",
     "dev": "node tools/serve.mjs",
     "check": "node --check app.js && node --check menu-focus.js && node --check tools/serve.mjs && node tools/check.mjs && node tools/check-menu-focus.mjs"
   }

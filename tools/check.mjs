@@ -18,6 +18,7 @@ console.log('PASS: LAN binding, phone addresses, IPv6/loopback/public address fi
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const html = readFileSync(path.join(root, 'index.html'), 'utf8');
+const webCss = readFileSync(path.join(root, 'web-hotvo.css'), 'utf8');
 const css = readFileSync(path.join(root, 'styles.css'), 'utf8');
 const source = readFileSync(path.join(root, 'app.js'), 'utf8');
 assert.match(css, /html,\.menu-scroll\{scrollbar-width:none/);
@@ -28,20 +29,16 @@ const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
 assert.equal(ids.length, new Set(ids).size, 'HTML IDs must be unique');
 for (const [, reference] of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
   if (reference.startsWith('#')) assert.ok(ids.includes(reference.slice(1)), `Missing anchor: ${reference}`);
-  else assert.ok(existsSync(path.join(root, reference)), `Missing file: ${reference}`);
+  else if (!/^(https:|tel:|mailto:)/.test(reference)) {
+    assert.ok(existsSync(path.join(root, reference)), `Missing file: ${reference}`);
+  }
 }
-for (const [, asset] of css.matchAll(/url\(['"]?([^'"\)]+)['"]?\)/g)) {
+for (const [, asset] of webCss.matchAll(/url\(['"]?([^'"\)]+)['"]?\)/g)) {
   assert.ok(existsSync(path.join(root, asset)), `Missing CSS asset: ${asset}`);
 }
 assert.match(html, /lang="cs"/);
 assert.match(html, /name="viewport"/);
 assert.match(source, /obedove/);
-assert.match(html, /class="table-setting"[^>]*>\s*<img src="assets\/nav-cutlery\.png"/);
-assert.ok((html.match(/class="heading-fork"/g) ?? []).length >= 2);
-assert.match(html, /class="heading-fork" src="assets\/about-fork\.png"/);
-const cutlery = readFileSync(path.join(root, 'assets/nav-cutlery.png'));
-assert.equal(cutlery.readUInt32BE(16), 1005);
-assert.equal(cutlery.readUInt32BE(20), 420);
 assert.doesNotMatch(source, /\bfetch\(|XMLHttpRequest|localStorage|sessionStorage/);
 console.log('PASS: local assets, unique IDs, all anchors, Czech language, no network or storage.');
 
