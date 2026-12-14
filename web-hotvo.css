@@ -232,18 +232,15 @@ p, .intro-copy, .events p, .menu-dishes p, .drinks-note, .reservation-feedback {
   padding-left: 1.5cqw;
 }
 
-.welcome-logo {
+.welcome-logo,
+.welcome-descriptor {
   display: block;
   width: 41cqw;
   height: auto;
 }
 
 .welcome-descriptor {
-  font-size: 3cqw;
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
   color: rgba(255, 255, 255, 0.94);
 }
 
@@ -1286,8 +1283,7 @@ html:has(.menu-dialog[open]) { overflow: hidden; }
 
   .welcome-links { width: 100%; font-size: calc(1.45 * var(--desktop-unit)); }
   .welcome-brand-lockup { padding-left: 0; gap: calc(0.55 * var(--desktop-unit)); }
-  .welcome-logo { width: calc(16.5 * var(--desktop-unit)); }
-  .welcome-descriptor { font-size: calc(1.12 * var(--desktop-unit)); }
+  .welcome-logo, .welcome-descriptor { width: calc(16.5 * var(--desktop-unit)); }
 
   .welcome-main {
     display: grid;
