@@ -1577,6 +1577,15 @@ html:has(.menu-dialog[open]) { overflow: hidden; }
   background: white;
   mask: url('assets/web-hotvo/predel.webp') center / 125% 110% no-repeat;
 }
+/* Keep the first fold inside the opaque band of the torn paper. */
+.welcome + .section-divider::before {
+  bottom: calc(-2.2cqw - 2px);
+}
+@media (min-width: 1024px) {
+  .welcome + .section-divider::before {
+    bottom: calc(-1.1cqw - 2px);
+  }
+}
 .divider-on-light::before, .menu-divider::before {
   background: var(--ink);
 }
