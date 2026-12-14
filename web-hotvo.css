@@ -1573,13 +1573,24 @@ html:has(.menu-dialog[open]) { overflow: hidden; }
   background: white;
   mask: url('assets/web-hotvo/predel.webp') center / 125% 110% no-repeat;
 }
-/* Keep the first fold inside the opaque band of the torn paper. */
+/* Overlap two paper masks so the lower edge stays textured below the fold. */
+.welcome + .section-divider {
+  --band: 10cqw;
+  height: var(--band);
+  margin-block: calc(-0.5 * var(--band));
+  top: -0.95cqw;
+}
 .welcome + .section-divider::before {
-  bottom: calc(-2.2cqw - 2px);
+  mask: url('assets/web-hotvo/predel.webp') center / 125% 110% no-repeat,
+        url('assets/web-hotvo/predel.webp') center bottom / 125% 42% no-repeat;
+}
+.welcome + .section-divider .divider-monogram {
+  top: 46%;
 }
 @media (min-width: 1024px) {
-  .welcome + .section-divider::before {
-    bottom: calc(-1.1cqw - 2px);
+  .welcome + .section-divider {
+    --band: 5cqw;
+    top: calc(1.15 * var(--desktop-unit) - 1.775cqw);
   }
 }
 .divider-on-light::before, .menu-divider::before {
